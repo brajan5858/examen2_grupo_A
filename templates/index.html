@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<h1>Posts recientes</h1>
+{% for post in posts %}
+  <article>
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.content }}</p>
+    <small>Por {{ post.username }} — {{ post.created_at }}</small>
+  </article>
+{% else %}
+  <p>No hay publicaciones todavía.</p>
+{% endfor %}
+{% endblock %}
